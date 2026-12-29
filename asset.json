@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "oilskin-roll",
+  "title": "Oilskin roll",
+  "description": "An adjustable rolled oilskin coat for Blender, over the front of a saddle or straight.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/oilskin-roll",
+  "tags": [
+    "cloth",
+    "coat",
+    "oilskin",
+    "outdoor",
+    "saddlery",
+    "travel",
+    "waxed-cotton"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
