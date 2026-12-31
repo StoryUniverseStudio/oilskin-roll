@@ -1,24 +1,124 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "oilskin-roll",
   "title": "Oilskin roll",
   "description": "An adjustable rolled oilskin coat for Blender, over the front of a saddle or straight.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/oilskin-roll",
-  "tags": [
-    "cloth",
-    "coat",
-    "oilskin",
-    "outdoor",
-    "saddlery",
-    "travel",
-    "waxed-cotton"
-  ],
+  "tags": ["cloth", "coat", "oilskin", "outdoor", "saddlery", "travel", "waxed-cotton"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {
+      "id": "oilskin-roll-over-a-horse",
+      "name": "Oilskin roll, over a horse",
+      "offer": {"kind": "node_group", "name": "Oilskin roll"},
+      "settings": {"Seed": 1}
+    },
+    {
+      "id": "oilskin-roll-straight",
+      "name": "Oilskin roll, straight",
+      "offer": {"kind": "node_group", "name": "Oilskin roll"},
+      "settings": {"Seed": 2, "Over a horse": false, "Swept back": 0.0, "Off centre": 0.0}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Oilskin roll",
+        "kind": "node_group",
+        "file": "Oilskin roll.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.78, "min": 0.2, "max": 1.6},
+          {"name": "Radius", "type": "number", "unit": "m", "default": 0.058, "min": 0.02, "max": 0.15},
+          {"name": "Cloth thickness", "type": "number", "unit": "m", "default": 0.0018, "min": 0.0008, "max": 0.006},
+          {
+            "name": "Looseness",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0062,
+            "min": 0.001,
+            "max": 0.03,
+            "description": "Air between the layers"
+          },
+          {"name": "Flatness", "type": "number", "unit": "factor", "default": 0.45, "min": 0.0, "max": 1.0, "description": "0 is round"},
+          {
+            "name": "Tie place",
+            "type": "number",
+            "unit": "m",
+            "default": 0.135,
+            "min": 0.0,
+            "max": 0.8,
+            "description": "From the middle to each tie"
+          },
+          {
+            "name": "Tie squeeze",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.24,
+            "min": 0.0,
+            "max": 0.6,
+            "description": "How far the ties pull it in. The ties are not included"
+          },
+          {
+            "name": "Over a horse",
+            "type": "boolean",
+            "default": true,
+            "description": "Hangs over the horse's back. Off leaves it straight, on the ground"
+          },
+          {
+            "name": "Off centre",
+            "type": "number",
+            "unit": "m",
+            "default": -0.03,
+            "min": -0.3,
+            "max": 0.3,
+            "description": "How far it has slipped to one side. Below 0 is the right"
+          },
+          {
+            "name": "Lift",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.1,
+            "description": "Height above the horse's back"
+          },
+          {
+            "name": "Swept back",
+            "type": "number",
+            "unit": "m",
+            "default": 0.045,
+            "min": 0.0,
+            "max": 0.2,
+            "description": "How far the ends hang behind the middle"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different roll for each number"},
+          {
+            "name": "Folds",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How badly it was rolled"
+          },
+          {"name": "Dirt", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 1.0}
+        ],
+        "slots": ["Oilskin"],
+        "attributes": ["UVMap", "cavity", "edge", "grime", "tone", "wear"]
+      },
+      {"name": "Oilskin roll", "kind": "object", "file": "Oilskin roll.blend"}
+    ]
   }
 }
